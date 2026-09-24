@@ -1,0 +1,31 @@
+{
+  "id": "death-effect-reminder-system-template",
+  "title": "Death Effect Reminder System Template",
+  "description": "Starter template for a Death Effect Reminder system adapter module.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [],
+  "esmodules": ["scripts/profile.js"],
+  "relationships": {
+    "requires": [
+      {
+        "id": "death-effect-reminder",
+        "type": "module",
+        "manifest": "https://cms.futurehax.com/api/v1/manifest/death-effect-reminder",
+        "reason": "Core framework"
+      }
+    ],
+    "systems": [
+      {
+        "id": "your-system-id",
+        "type": "system",
+        "manifest": "",
+        "compatibility": {}
+      }
+    ]
+  }
+}
