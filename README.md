@@ -79,6 +79,16 @@ Full contract: [Death Effect Reminder SPEC — Profile contract (Tier 1)](https:
 
 ## Test
 
+Run the contract test. It needs Node 24 and no install:
+
+```bash
+node --test
+```
+
+`tests/contract.test.mjs` checks `module.json` and the shape of the profile that `scripts/profile.js` registers. With a checkout of the core, set `DEATH_EFFECT_REMINDER_CORE_DIR=<path>` to also run the profile through the core's real `registerSystemProfile`; those cases skip otherwise, including in CI.
+
+Then check it in Foundry:
+
 1. Enable Death Effect Reminder (core) and your adapter.
 2. Drop an NPC with a death-triggered feature into the world.
 3. Kill it in combat and you should get a reminder card.
