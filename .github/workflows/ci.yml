@@ -14,9 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # After a merge, skips tests the pull request already passed on the same code.
+  tested:
+    uses: FutureHax/futurehax-shared-tooling/.github/workflows/already-tested.yml@main
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+
   contract:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.skip != 'true' && (github.event_name != 'pull_request' || !contains(vars.LOCAL_CI_PASSED, format('ci@{0}', github.event.pull_request.head.sha))) }}
     # Skipped when this commit passed locally (LOCAL_CI=1 git push).
-    if: ${{ github.event_name != 'pull_request' || !contains(vars.LOCAL_CI_PASSED, format('ci@{0}', github.event.pull_request.head.sha)) }}
     name: Contract
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     steps:
